@@ -1,0 +1,174 @@
+:root {
+  --bg: #0e1116;
+  --fg: #e9edf3;
+  --muted: #aab4c0;
+  --primary: #3aa17e;
+  --primary-ink: #0b2d24;
+  --alt: #12161d;
+  --card: #151a22;
+  --border: #222a34;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: "Cairo", system-ui, -apple-system, Segoe UI, Roboto, "Noto Kufi Arabic", sans-serif;
+  user-select: none; /* منع التحديد */
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+a { color: var(--fg); text-decoration: none; }
+img { max-width: 100%; display: block; }
+.container { width: min(1100px, 92%); margin: 0 auto; }
+
+.no-select { user-select: none; }
+.no-copy { pointer-events: auto; }
+
+/* رأس الموقع */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(14,17,22,0.85); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.site-header .container {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 44px; height: 44px; }
+.logo.small { width: 32px; height: 32px; }
+.brand-text strong { font-weight: 800; display: block; }
+.brand-text span { font-size: 14px; color: var(--muted); }
+
+.nav { display: flex; gap: 12px; align-items: center; }
+.nav-link { padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; color: var(--fg); }
+.nav-link:hover { border-color: var(--border); }
+.btn-primary {
+  background: var(--primary); color: var(--primary-ink);
+  padding: 10px 14px; border-radius: 10px; font-weight: 700; border: none;
+}
+.btn-outline {
+  border: 1px solid var(--border); padding: 10px 14px; border-radius: 10px; color: var(--fg);
+}
+
+/* بطل الصفحة */
+.hero {
+  padding: 48px 0 32px; border-bottom: 1px solid var(--border);
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center;
+}
+.hero h1 { font-size: 36px; margin-bottom: 12px; }
+.hero p { color: var(--muted); line-height: 1.8; }
+.hero-actions { display: flex; gap: 10px; margin-top: 16px; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.badge {
+  background: var(--card); color: var(--fg); border: 1px solid var(--border);
+  padding: 6px 10px; border-radius: 8px; font-size: 13px;
+}
+.hero-photo .photo-frame {
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--alt);
+}
+
+/* الأقسام */
+.section { padding: 40px 0; }
+.section.alt { background: var(--alt); }
+.section h2 { font-size: 26px; margin: 0 0 12px; }
+.section p { color: var(--muted); }
+
+/* نبذة */
+.about-grid {
+  display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px;
+}
+.about-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+}
+.card-icon { font-size: 22px; color: var(--primary); }
+.card-body p { color: var(--muted); }
+
+/* المجالات */
+.domains-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.domain {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+}
+.domain i { font-size: 24px; color: var(--primary); }
+.domain h3 { margin: 10px 0; }
+.tags, .work-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.tags li, .work-tags span {
+  font-size: 12px; color: var(--fg); border: 1px dashed var(--border); border-radius: 8px; padding: 4px 8px;
+}
+
+/* الأعمال */
+.work-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.work-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; gap: 14px;
+}
+.work-icon i { font-size: 24px; color: var(--primary); }
+
+/* تواصل */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+}
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.contact-list i { color: var(--primary); }
+.contact-form {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+}
+.contact-form label { display: block; font-weight: 600; margin-bottom: 6px; }
+.contact-form input, .contact-form textarea {
+  width: 100%; background: #0c0f14; color: var(--fg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px; margin-bottom: 10px;
+}
+.contact-form button { width: 100%; }
+
+/* تذييل */
+.site-footer {
+  border-top: 1px solid var(--border); padding: 20px 0;
+}
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; }
+.footer-links, .social { display: flex; gap: 10px; justify-content: center; }
+.social i { font-size: 18px; }
+
+/* حماية: علامة مائية تغطي الصفحة */
+#watermark {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background-image:
+    radial-gradient(transparent 60%, rgba(255,255,255,0.03) 60%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 30px, transparent 30px 60px);
+  opacity: 0.6;
+}
+#watermark::before {
+  content: "عبدالله عبيد — المحتوى محمي";
+  position: absolute; inset: 0;
+  color: rgba(255,255,255,0.12); font-weight: 800; font-size: 12vw; text-align: center;
+  display: grid; place-items: center;
+}
+
+/* مانع الالتقاط */
+#capture-blocker {
+  position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.75);
+  display: grid; place-items: center;
+}
+#capture-blocker.hidden { display: none; }
+.blocker-content {
+  background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; text-align: center;
+}
+.blocker-content i { font-size: 32px; color: var(--primary); }
+
+/* استجابة */
+@media (max-width: 1024px) {
+  .domains-grid { grid-template-columns: repeat(2, 1fr); }
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid, .hero-grid, .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nav { display: none; }
+  .hero h1 { font-size: 28px; }
+}
